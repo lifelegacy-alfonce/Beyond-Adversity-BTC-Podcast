@@ -1,135 +1,495 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Podcast | Beyond Adversity BTC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Beyond Adversity BTC Podcast | Watch & Listen</title>
+
+  <meta name="description" content="Watch Beyond Adversity BTC Podcast conversations about Bitcoin, financial freedom, education, innovation and building resilient communities.">
+  <meta name="theme-color" content="#091525">
+
+  <link rel="icon" href="./favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --navy: #091525;
+      --navy2: #10243b;
+      --gold: #f5bd42;
+      --orange: #f7931a;
+      --white: #ffffff;
+      --muted: #aab7c8;
+      --border: rgba(255,255,255,.12);
+      --surface: #11243b;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      min-height: 100vh;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    body, button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
     }
 
     .container {
+      width: 90%;
       max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
+      margin: auto;
     }
 
-    /* NAVBAR */
+    /* NAVIGATION */
+
     header {
-      background: black;
-      padding: 15px 20px;
-      border-radius: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9,21,37,.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(15px);
     }
 
-    nav {
+    .navbar {
+      min-height: 82px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
     }
 
-    nav img {
-      width: 60px;
+    .logo img {
+      width: 65px;
+      display: block;
     }
 
     nav ul {
-      list-style: none;
       display: flex;
-      gap: 25px;
+      list-style: none;
+      align-items: center;
+      gap: 27px;
     }
 
-    nav ul li a {
+    nav a {
+      color: #d5dfec;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--gold);
+    }
+
+    .subscribe-nav {
+      background: var(--gold);
+      color: #111 !important;
+      padding: 11px 18px;
+      border-radius: 5px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
       color: white;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
+      font-size: 27px;
+      cursor: pointer;
+      padding: 5px;
     }
 
-    nav ul li a:hover {
-      color: #FFC727;
+    /* HERO */
+
+    .hero {
+      padding: 80px 0 65px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(247,147,26,.16), transparent 35%),
+        linear-gradient(120deg, #091525, #122943);
+      border-bottom: 1px solid var(--border);
     }
 
-    /* PAGE TITLE */
-    .title {
-      text-align: center;
-      margin: 40px 0 10px;
-      font-size: 36px;
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.15;
+      margin: 17px 0;
+      max-width: 850px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 700px;
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 23px;
+      background: var(--gold);
       color: #111;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: .3s;
     }
 
-    .subtitle {
-      text-align: center;
-      margin-bottom: 40px;
-      color: #555;
+    .button:hover {
+      transform: translateY(-3px);
+      background: #ffd16b;
     }
 
-    /* FEATURED VIDEO */
-    .featured {
-      margin-bottom: 40px;
+    /* CHANNEL BAR */
+
+    .channel-bar {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .featured iframe {
-      width: 100%;
-      height: 500px;
-      border-radius: 10px;
-    }
-
-    /* GRID */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    .channel-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .card {
-      background: white;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
+    .channel-content h3 {
+      font-size: 16px;
     }
 
-    .card:hover {
-      transform: translateY(-5px);
+    .channel-content p {
+      color: var(--muted);
+      font-size: 12px;
     }
 
-    .card iframe {
-      width: 100%;
-      height: 200px;
+    .youtube-link {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
     }
 
-    .card h3 {
-      padding: 12px;
+    /* MAIN SECTIONS */
+
+    .section {
+      padding: 70px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
       font-size: 14px;
     }
 
-    /* FOOTER */
-    footer {
-      text-align: center;
-      margin-top: 50px;
-      padding: 20px;
-      color: #777;
+    /* WATCH INTRO */
+
+    .watch-intro {
+      padding: 38px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(247,147,26,.15), transparent 40%),
+        var(--navy2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
     }
 
-    /* MOBILE */
-    @media (max-width: 768px) {
-      .featured iframe {
-        height: 250px;
+    .watch-intro h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      margin: 10px 0;
+    }
+
+    .watch-intro p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 650px;
+    }
+
+    /* EPISODE GRID */
+
+    .episodes-section {
+      background: #0d1c30;
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .episode-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: .3s;
+    }
+
+    .episode-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .thumbnail-link {
+      display: block;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .thumbnail {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .episode-card:hover .thumbnail {
+      transform: scale(1.04);
+    }
+
+    .episode-info {
+      padding: 18px;
+    }
+
+    .episode-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      margin: 9px 0;
+    }
+
+    .episode-info p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .watch-link {
+      display: inline-block;
+      margin-top: 13px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .watch-link:hover {
+      color: white;
+    }
+
+    /* STATUS */
+
+    .status {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 0 0 20px;
+    }
+
+    .load-more {
+      display: block;
+      margin: 35px auto 0;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      padding: 12px 24px;
+      border-radius: 5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .load-more:hover {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .load-more[hidden] {
+      display: none;
+    }
+
+    .load-more:focus-visible,
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* ABOUT */
+
+    .about {
+      text-align: center;
+      padding: 75px 0;
+    }
+
+    .about h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .about p {
+      max-width: 720px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #050e19;
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: #d5dfec;
+    }
+
+    @media(max-width: 850px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: var(--navy);
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav.active {
+        display: block;
       }
 
       nav ul {
         flex-direction: column;
-        gap: 10px;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .episodes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 550px) {
+      .episodes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 55px 0;
+      }
+
+      .section {
+        padding: 55px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .watch-intro {
+        padding: 25px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .channel-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
       }
     }
   </style>
@@ -137,79 +497,475 @@
 
 <body>
 
-<div class="container">
+<header>
+  <div class="container navbar">
 
-  <!-- NAVBAR -->
-  <header>
-    <nav>
-      <a href="index.html">
-        <img src="./assets/images/logo.png" alt="logo">
-      </a>
+    <a href="index.html" class="logo" aria-label="Beyond Adversity home">
+      <img src="./assets/images/logo.png" alt="Beyond Adversity BTC">
+    </a>
 
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navigation">
+      ☰
+    </button>
+
+    <nav id="navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="academy.html">BAP Academy</a></li>
-        <li><a href="podcast.html">Watch Our Episodes</a></li>
+        <li><a href="podcast.html">Podcast</a></li>
+        <li><a href="contact.html">Our Team</a></li>
         <li><a href="donate.html">Support Our Work</a></li>
+        <li>
+          <a
+            class="subscribe-nav"
+            href="https://www.youtube.com/@BeyondAdversityBTC?sub_confirmation=1"
+            target="_blank"
+            rel="noopener noreferrer">
+            Subscribe
+          </a>
+        </li>
       </ul>
     </nav>
-  </header>
-
-  <!-- TITLE -->
-  <h1 class="title">Beyond Adversity BTC Podcast</h1>
-  <p class="subtitle">All episodes on Bitcoin, education, and financial freedom</p>
-
-  <!-- FEATURED -->
-  <div class="featured">
-    <iframe src="https://www.youtube.com/embed/kPwI7GJl2jA" allowfullscreen></iframe>
-  </div>
-
-  <!-- EPISODES GRID -->
-  <div class="grid">
-
-    <div class="card">
-      <iframe src="https://www.youtube.com/embed/kPwI7GJl2jA" allowfullscreen></iframe>
-      <h3>Episode 1</h3>
-    </div>
-
-    <div class="card">
-      <iframe src="https://www.youtube.com/embed/0nO7gZnmBY0" allowfullscreen></iframe>
-      <h3>Episode 2</h3>
-    </div>
-
-    <div class="card">
-      <iframe src="https://www.youtube.com/embed/YoMG9y5pcZs" allowfullscreen></iframe>
-      <h3>Episode 3</h3>
-    </div>
-
-    <div class="card">
-      <iframe src="https://www.youtube.com/embed/UW-mcTj8TeQ" allowfullscreen></iframe>
-      <h3>Episode 4</h3>
-    </div>
-
-    <div class="card">
-      <iframe src="https://www.youtube.com/embed/8_8ZZSZzpuk" allowfullscreen></iframe>
-      <h3>Episode 5</h3>
-    </div>
-
-    <div class="card">
-      <div class="card">
-  <iframe 
-    src="https://www.youtube.com/embed/8hl8v_wRkgo" 
-    allowfullscreen>
-  </iframe>
-  <h3>Episode 6</h3>
-</div>
-    </div>
 
   </div>
+</header>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>&copy; 2025 Beyond Adversity BTC Podcast</p>
-  </footer>
+<main>
 
-</div>
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container">
+
+      <span class="eyebrow">Beyond Adversity Media</span>
+
+      <h1>
+        Conversations That Inspire.
+        <span>Stories That Build Resilience.</span>
+      </h1>
+
+      <p>
+        Beyond Adversity BTC Podcast brings together Bitcoin
+        advocates, educators, entrepreneurs and community builders
+        to explore financial freedom, resilience, innovation and
+        the future of money.
+      </p>
+
+      <a
+        class="button"
+        href="https://www.youtube.com/@BeyondAdversityBTC?sub_confirmation=1"
+        target="_blank"
+        rel="noopener noreferrer">
+        Subscribe on YouTube →
+      </a>
+
+    </div>
+  </section>
+
+  <!-- CHANNEL INFORMATION -->
+
+  <section class="channel-bar">
+    <div class="container channel-content">
+
+      <div>
+        <h3>Beyond Adversity BTC Podcast</h3>
+        <p>Bitcoin conversations. Real stories. Resilient communities.</p>
+      </div>
+
+      <a
+        class="youtube-link"
+        href="https://www.youtube.com/@BeyondAdversityBTC/videos"
+        target="_blank"
+        rel="noopener noreferrer">
+        Visit Our YouTube Channel ↗
+      </a>
+
+    </div>
+  </section>
+
+  <!-- WATCH INTRO -->
+
+  <section class="section">
+    <div class="container">
+
+      <div class="watch-intro">
+
+        <div>
+          <span class="eyebrow">Beyond Adversity Media</span>
+          <h2>Stories Worth Listening To.</h2>
+          <p>
+            Explore our conversations, interviews and experiences
+            from across the Bitcoin ecosystem. Select any episode
+            below to watch it directly on YouTube.
+          </p>
+        </div>
+
+        <a
+          class="button"
+          href="https://www.youtube.com/@BeyondAdversityBTC/videos"
+          target="_blank"
+          rel="noopener noreferrer">
+          View All Videos on YouTube →
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ALL EPISODES -->
+
+  <section class="section episodes-section" id="episodes">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Our Library</span>
+        <h2>Explore Our Videos</h2>
+        <p>
+          Discover conversations, interviews and stories from
+          the Beyond Adversity Bitcoin community.
+        </p>
+      </div>
+
+      <div id="feedStatus" class="status" aria-live="polite">
+        Explore our collection of Beyond Adversity videos.
+      </div>
+
+      <div class="episodes-grid" id="episodesGrid"></div>
+
+      <button id="loadMore" class="load-more" type="button" hidden>
+        Load More Episodes
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about">
+    <div class="container">
+
+      <span class="eyebrow">Our Purpose</span>
+
+      <h2>Nurturing Resilient Bitcoin Communities.</h2>
+
+      <p>
+        We believe every story has the power to inspire change.
+        Through conversations and shared experiences, we amplify
+        voices, encourage critical thinking and make Bitcoin
+        education accessible to more communities.
+      </p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+
+    <p>© <span id="currentYear"></span> Beyond Adversity BTC Podcast. All rights reserved.</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="academy.html">Academy</a>
+      <a
+        href="https://x.com/b_adversity"
+        target="_blank"
+        rel="noopener noreferrer">X / Twitter</a>
+      <a
+        href="https://www.youtube.com/@BeyondAdversityBTC"
+        target="_blank"
+        rel="noopener noreferrer">YouTube</a>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // ==========================================
+  // MANUAL VIDEO LIBRARY
+  // Add new videos here in future.
+  // ==========================================
+
+  const episodes = [
+
+    {
+      id: "VHjWArJfwBo",
+      title: "Beyond Adversity BTC Podcast — Video 01",
+      description: "A conversation from the Beyond Adversity Bitcoin community."
+    },
+
+    {
+      id: "gSq0u6F6SLM",
+      title: "Beyond Adversity BTC Podcast — Video 02",
+      description: "Explore Bitcoin, learning and community development."
+    },
+
+    {
+      id: "FMBoXLWFsHs",
+      title: "Beyond Adversity BTC Podcast — Video 03",
+      description: "Stories and perspectives from the Bitcoin ecosystem."
+    },
+
+    {
+      id: "g1_8FCETg1Q",
+      title: "Beyond Adversity BTC Podcast — Video 04",
+      description: "Conversations about Bitcoin and building resilience."
+    },
+
+    {
+      id: "tMgYhECsf-o",
+      title: "Bitcoin and the Afribit Circular Economy",
+      description: "Exploring local businesses, Bitcoin adoption and circular economies."
+    },
+
+    {
+      id: "cw9-G92wxW4",
+      title: "Beyond Adversity BTC Podcast — Video 06",
+      description: "A conversation from the Beyond Adversity community."
+    },
+
+    {
+      id: "YT0ytsQhOxA",
+      title: "Episode 11: From Fear to Focus",
+      description: "An inspiring conversation about moving beyond fear and focusing on possibilities."
+    },
+
+    {
+      id: "UW-mcTj8TeQ",
+      title: "Our Leaders Need to Be Led",
+      description: "A conversation about leadership and community responsibility."
+    },
+
+    {
+      id: "97E5H30xe9M",
+      title: "Beyond Adversity BTC Podcast — Video 09",
+      description: "Ideas, experiences and insights from our community."
+    },
+
+    {
+      id: "YoMG9y5pcZs",
+      title: "Beyond Adversity BTC Podcast — Video 10",
+      description: "Discover another conversation from our video library."
+    },
+
+    {
+      id: "8iZHZrF6iyo",
+      title: "Beyond Adversity BTC Podcast — Video 11",
+      description: "Exploring Bitcoin and the future of money."
+    },
+
+    {
+      id: "PzKkPYeOJHU",
+      title: "Beyond Adversity BTC Podcast — Video 12",
+      description: "Stories, ideas and conversations from our community."
+    },
+
+    {
+      id: "ZhiHb5y3EaU",
+      title: "Bitcoin Education as a Tool for Freedom",
+      description: "Exploring the role of Bitcoin education in empowering communities."
+    },
+
+    {
+      id: "2UCOCO0vwhM",
+      title: "Beyond Adversity BTC Podcast — Video 14",
+      description: "Another conversation from the Beyond Adversity community."
+    },
+
+    {
+      id: "kPwI7GJl2jA",
+      title: "Beyond Adversity BTC Podcast — Earlier Upload 01",
+      description: "A conversation from our earlier podcast collection."
+    },
+
+    {
+      id: "0nO7gZnmBY0",
+      title: "Turning Bitcoin Into Everyday Money",
+      description: "Exploring how Bitcoin can be used in everyday life."
+    },
+
+    {
+      id: "8_8ZZSZzpuk",
+      title: "Beyond Adversity BTC Podcast — Earlier Upload 03",
+      description: "A conversation from our earlier podcast collection."
+    },
+
+    {
+      id: "8hl8v_wRkgo",
+      title: "Beyond Adversity BTC Podcast — Earlier Upload 04",
+      description: "A conversation from our earlier podcast collection."
+    }
+
+  ];
+
+  // ==========================================
+  // CONFIGURATION
+  // ==========================================
+
+  const EPISODES_PER_PAGE = 9;
+
+  const grid = document.getElementById("episodesGrid");
+  const statusBox = document.getElementById("feedStatus");
+  const loadMoreButton = document.getElementById("loadMore");
+
+  let displayedCount = EPISODES_PER_PAGE;
+
+  // ==========================================
+  // DISPLAY EPISODES
+  // ==========================================
+
+  function renderEpisodeCards() {
+
+    const videosToShow = episodes.slice(0, displayedCount);
+
+    grid.innerHTML = videosToShow.map((episode, index) => {
+
+      const videoURL =
+        "https://www.youtube.com/watch?v=" + episode.id;
+
+      const thumbnailURL =
+        "https://i.ytimg.com/vi/" + episode.id + "/hqdefault.jpg";
+
+      const safeTitle = escapeHTML(episode.title);
+      const safeDescription = escapeHTML(episode.description);
+
+      return `
+        <article class="episode-card">
+
+          <a
+            class="thumbnail-link"
+            href="${videoURL}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch ${safeTitle}">
+
+            <img
+              class="thumbnail"
+              src="${thumbnailURL}"
+              alt="${safeTitle}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${episode.id}/mqdefault.jpg';">
+
+          </a>
+
+          <div class="episode-info">
+
+            <span class="episode-label">
+              ${index + 1 < 10 ? "Video 0" + (index + 1) : "Video " + (index + 1)}
+            </span>
+
+            <h3>${safeTitle}</h3>
+
+            <p>${safeDescription}</p>
+
+            <a
+              class="watch-link"
+              href="${videoURL}"
+              target="_blank"
+              rel="noopener noreferrer">
+              Watch Episode →
+            </a>
+
+          </div>
+
+        </article>
+      `;
+
+    }).join("");
+
+    loadMoreButton.hidden = displayedCount >= episodes.length;
+  }
+
+  // ==========================================
+  // ESCAPE HTML
+  // ==========================================
+
+  function escapeHTML(value = "") {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+
+  }
+
+  // ==========================================
+  // LOAD MORE
+  // ==========================================
+
+  loadMoreButton.addEventListener("click", () => {
+
+    displayedCount += EPISODES_PER_PAGE;
+
+    renderEpisodeCards();
+
+  });
+
+  // ==========================================
+  // MOBILE NAVIGATION
+  // ==========================================
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navigation = document.getElementById("navigation");
+
+  menuToggle.addEventListener("click", () => {
+
+    const isOpen = navigation.classList.toggle("active");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+
+  });
+
+  navigation.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      navigation.classList.remove("active");
+
+      menuToggle.textContent = "☰";
+
+      menuToggle.setAttribute("aria-expanded", "false");
+
+      menuToggle.setAttribute("aria-label", "Open navigation");
+
+    });
+
+  });
+
+  // ==========================================
+  // FOOTER YEAR
+  // ==========================================
+
+  document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+  // ==========================================
+  // INITIALIZE
+  // ==========================================
+
+  statusBox.textContent =
+    episodes.length + " videos from the Beyond Adversity library.";
+
+  renderEpisodeCards();
+
+</script>
 
 </body>
 </html>

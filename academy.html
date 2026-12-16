@@ -1,263 +1,1651 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BAP Academy | Beyond Adversity BTC Podcast</title>
+
+  <title>BAP Academy | Bitcoin Education & Community Impact</title>
+  <meta name="description" content="Beyond Adversity Academy empowers children and young people through Bitcoin education, financial literacy, technology and practical community learning across rural Kenya.">
+  <meta name="theme-color" content="#091525">
+
+  <meta property="og:title" content="Beyond Adversity Academy | Nurturing Resilient Bitcoin Communities">
+  <meta property="og:description" content="Discover our Bitcoin education programmes, youth bootcamps, community impact and reports from rural Kenya.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beyondadversitybtc.com/academy.html">
 
   <link rel="icon" href="./favicon.svg">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --navy: #091525;
+      --navy-light: #11243b;
+      --gold: #f5bd42;
+      --orange: #f7931a;
+      --white: #ffffff;
+      --muted: #aeb9c8;
+      --border: rgba(255,255,255,.12);
+      --surface: #102139;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
     }
 
     body {
-      background: url('./assets/images/logo.png') no-repeat center center fixed;
-      background-size: cover;
-      color: white;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
     }
 
-    .overlay {
-      background: rgba(0,0,0,0.78);
-      min-height: 100vh;
-      padding-bottom: 60px;
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1160px;
+      width: 90%;
       margin: auto;
-      padding: 20px;
     }
 
-    /* NAVBAR IMPROVED */
+    /* NAVIGATION */
+
     header {
-      background: #000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 20px;
-      border-radius: 12px;
       position: sticky;
-      top: 10px;
+      top: 0;
       z-index: 1000;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      background: rgba(9,21,37,.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(15px);
     }
 
-    nav ul {
-      list-style: none;
+    .navbar {
+      min-height: 82px;
       display: flex;
-      gap: 25px;
-    }
-
-    nav ul li a {
-      text-decoration: none;
-      color: white;
-      font-weight: bold;
-      font-size: 14px;
-      transition: 0.3s;
-    }
-
-    nav ul li a:hover {
-      color: #FFC727;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .logo img {
-      width: 70px;
+      width: 66px;
+      display: block;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d8e0eb;
+      transition: color .3s;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: #101820;
+      padding: 11px 18px;
+      border-radius: 5px;
+    }
+
+    .nav-cta:hover {
+      background: #ffd36e;
+      color: #101820;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+      padding: 8px;
     }
 
     /* HERO */
+
     .hero {
-      text-align: center;
-      padding: 70px 20px 30px;
+      padding: 110px 0 95px;
+      background:
+        radial-gradient(ellipse at 80% 40%, rgba(247,147,26,.17), transparent 45%),
+        linear-gradient(120deg, #091525, #11243b);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: 44px;
-      color: #FFC727;
-      margin-bottom: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.12;
+      max-width: 850px;
+      margin-bottom: 25px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
     }
 
     .hero p {
-      max-width: 900px;
-      margin: auto;
+      color: var(--muted);
       font-size: 17px;
-      color: #ddd;
-      line-height: 1.6;
+      max-width: 720px;
+      margin-bottom: 32px;
     }
 
-    /* SECTION GRID */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-top: 40px;
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .card {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 20px;
-      border-radius: 12px;
-      backdrop-filter: blur(6px);
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #FFC727;
-    }
-
-    .card h3 {
-      color: #FFC727;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: #ddd;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    /* HIGHLIGHT */
-    .highlight {
-      margin-top: 40px;
-      padding: 25px;
-      border: 1px solid #FFC727;
-      border-radius: 12px;
-      background: rgba(255, 199, 39, 0.08);
-      text-align: center;
-    }
-
-    .highlight h2 {
-      color: #FFC727;
-      margin-bottom: 10px;
-    }
-
-    /* SOCIAL */
-    .social {
-      margin-top: 30px;
-      text-align: center;
-    }
-
-    .social a {
+    .btn {
       display: inline-block;
-      padding: 10px 18px;
-      background: #000;
-      color: white;
-      border-radius: 25px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 10px;
+      padding: 13px 23px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .3s;
     }
 
-    .social a:hover {
-      background: #FFC727;
-      color: black;
+    .btn-primary {
+      background: var(--gold);
+      color: #111827;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.4);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary:hover {
+      background: #ffd36e;
+    }
+
+    /* IMPACT */
+
+    .impact {
+      padding: 65px 0;
+      background: #0d1c30;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .impact-item {
+      padding: 15px;
+      border-left: 2px solid var(--gold);
+    }
+
+    .impact-item h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--gold);
+      font-size: 37px;
+      line-height: 1.2;
+    }
+
+    .impact-item p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section.content-section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(29px, 4vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* PROGRAMMES */
+
+    .programme-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+
+    .programme-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      transition: .3s;
+    }
+
+    .programme-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .programme-icon {
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+
+    .programme-card h3 {
+      color: var(--gold);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .programme-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ACTIVITIES */
+
+    .activities {
+      background: #0d1c30;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 20px;
+    }
+
+    .activity {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--navy-light);
+      transition: .3s;
+    }
+
+    .activity:hover {
+      border-color: rgba(245,189,66,.5);
+      transform: translateY(-3px);
+    }
+
+    .activity .date {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .activity h3 {
+      font-size: 19px;
+      margin: 10px 0;
+    }
+
+    .activity p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .activity .tag {
+      display: inline-block;
+      margin-top: 15px;
+      font-size: 11px;
+      color: var(--gold);
+      background: rgba(245,189,66,.1);
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+
+    /* REPORTS & PUBLICATIONS */
+
+    .reports-section {
+      background: linear-gradient(180deg, #091525, #0d1c30);
+    }
+
+    .reports-feature {
+      display: grid;
+      grid-template-columns: .9fr 1.5fr;
+      gap: 30px;
+      align-items: center;
+      padding: 30px;
+      margin-bottom: 32px;
+      background: linear-gradient(120deg, #172d48, #102139);
+      border: 1px solid rgba(245,189,66,.45);
+      border-radius: 12px;
+    }
+
+    .report-art {
+      min-height: 285px;
+      padding: 27px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #050505;
+      color: #fff;
+      border: 1px solid rgba(245,189,66,.65);
+      border-radius: 7px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .report-art::after {
+      content: '';
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -85px;
+      bottom: -110px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      opacity: .95;
+    }
+
+    .report-art .brand {
+      position: relative;
+      z-index: 1;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .report-art .brand span {
+      color: var(--gold);
+    }
+
+    .report-art .cover-title {
+      position: relative;
+      z-index: 1;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: clamp(25px,3vw,34px);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .report-art .cover-subtitle {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
+    .feature-copy .featured-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .feature-copy h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 27px;
+      line-height: 1.25;
+      margin: 12px 0;
+    }
+
+    .feature-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+
+    .report-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: .3s;
+    }
+
+    .report-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .report-card-art {
+      min-height: 185px;
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #050505;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .report-card-art .pdf {
+      align-self: flex-start;
+      background: var(--gold);
+      color: #091525;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 9px;
+      letter-spacing: 1px;
+      border-radius: 2px;
+    }
+
+    .report-card-art h3 {
+      max-width: 260px;
+      color: var(--gold);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .report-card-art small {
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .report-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 23px;
+    }
+
+    .report-meta {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .report-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .report-info p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .report-actions a {
+      display: inline-block;
+      padding: 10px 13px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      transition: .3s;
+    }
+
+    .report-view {
+      background: var(--gold);
+      color: #091525;
+    }
+
+    .report-view:hover {
+      background: #ffd36e;
+    }
+
+    .report-download {
+      color: var(--gold);
+      border: 1px solid rgba(245,189,66,.6);
+    }
+
+    .report-download:hover {
+      background: rgba(245,189,66,.1);
+    }
+
+    .reports-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 28px;
+    }
+
+    /* LEARNING */
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .learning-item {
+      padding: 19px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .learning-item span {
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    /* MISSION */
+
+    .mission-box {
+      padding: 55px 35px;
+      text-align: center;
+      border: 1px solid rgba(245,189,66,.35);
+      border-radius: 12px;
+      background: linear-gradient(120deg, #11243b, #182c40);
+    }
+
+    .mission-box h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .mission-box p {
+      color: #d0d8e3;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    /* PARTNERS */
+
+    .partners {
+      background: #0d1c30;
+    }
+
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .partner {
+      min-height: 225px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 25px 18px;
+      border: 1px solid #e6e8ec;
+      background: #fff;
+      border-radius: 10px;
+      text-align: center;
+      transition: .3s;
+      overflow: hidden;
+    }
+
+    .partner:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+
+    .partner-logo {
+      height: 100px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .partner-logo img {
+      display: block;
+      max-width: 185px;
+      max-height: 90px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .partner h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: #091525;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .partner-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a66b00;
+      letter-spacing: .5px;
+    }
+
+    .partner-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .logo-fallback {
+      display: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #091525;
+      letter-spacing: -1px;
+      text-align: center;
+    }
+
+    .logo-fallback.visible {
+      display: block;
+    }
+
+    /* CTA & FOOTER */
+
+    .cta {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin: 0 auto 25px;
+      max-width: 650px;
     }
 
     footer {
-      text-align: center;
-      margin-top: 50px;
-      color: #aaa;
-      font-size: 14px;
+      background: #050e19;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: #d5deea;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 1000px) {
+      .partner-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .report-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      nav ul {
+        gap: 13px;
+      }
+    }
+
+    @media(max-width:850px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: #091525;
+        padding: 25px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav.active {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .impact-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .programme-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .reports-feature {
+        grid-template-columns: 1fr 1.3fr;
+      }
+    }
+
+    @media(max-width:600px) {
+      .hero {
+        padding: 75px 0 65px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .impact-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 15px;
+      }
+
+      .impact-item h2 {
+        font-size: 30px;
+      }
+
+      .programme-grid,
+      .activity-grid,
+      .learning-grid,
+      .partner-grid,
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reports-feature {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .report-art {
+        min-height: 235px;
+      }
+
+      .partner {
+        min-height: 200px;
+      }
+
+      section.content-section {
+        padding: 65px 0;
+      }
+
+      .mission-box {
+        padding: 40px 22px;
+      }
+
+      .cta h2 {
+        font-size: 29px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<div class="overlay">
+<header>
+  <div class="container navbar">
 
-  <div class="container">
+    <a class="logo" href="index.html" aria-label="Beyond Adversity Academy Home">
+      <img src="./assets/images/logo.png" alt="Beyond Adversity Academy">
+    </a>
 
-    <!-- NAVBAR -->
-    <header>
-      <a class="logo" href="index.html">
-        <img src="./assets/images/logo.png" alt="BAP Logo">
-      </a>
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navigation">☰</button>
 
-      <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="academy.html">BAP Academy</a></li>
-          <li><a href="podcast.html">Watch Our Episodes</a></li>
-          <li><a href="contact.html">Team</a></li>
-          <li><a href="donate.html">Support Our Work</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero">
-      <h1>BAP Academy</h1>
-      <p>
-        BAP Academy is the education and impact arm of Beyond Adversity BTC Podcast — building financially aware, technologically empowered youth through Bitcoin education, storytelling, and real-world bootcamps across Kenya.
-      </p>
-    </section>
-
-    <!-- IMPACT -->
-    <section class="grid">
-
-      <div class="card">
-        <h3>📍 Physical Cohort – Migori</h3>
-        <p>
-          We introduced 12+ youths in rural Migori to Bitcoin, financial literacy, and digital skills through our first physical academy cohort.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>👶 Kids Bitcoin Bootcamp</h3>
-        <p>
-          Launched a Bitcoin bootcamp for kids in rural communities, impacting 60+ children and teaching foundational money principles and technology awareness.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>🚀 Upcoming Bootcamps</h3>
-        <p>
-          Two new kids bootcamps are scheduled for August and December to expand access to Bitcoin education in rural Kenya.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>🎓 Youth Cohorts (16+)</h3>
-        <p>
-          Planning 3 physical youth cohorts for ages 16+ focusing on Bitcoin, entrepreneurship, and digital independence.
-        </p>
-      </div>
-
-    </section>
-
-    <!-- MISSION / VISION -->
-    <div class="highlight">
-      <h2>Mission</h2>
-      <p>To empower African youth with Bitcoin education, digital skills, and financial independence through grassroots learning programs.</p>
-    </div>
-
-    <div class="highlight">
-      <h2>Vision</h2>
-      <p>A financially free, educated, and resilient generation of African youth using Bitcoin and technology to transform their communities.</p>
-    </div>
-
-    <!-- SOCIAL -->
-    <div class="social">
-      <p>Follow our journey and updates:</p>
-      <a href="https://x.com/b_adversity" target="_blank">Follow @b_adversity on X</a>
-    </div>
-
-    <!-- FOOTER -->
-    <footer>
-      <p>&copy; 2025 BAP Academy | Beyond Adversity BTC Podcast</p>
-    </footer>
+    <nav id="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academy.html" aria-current="page">Academy</a></li>
+        <li><a href="podcast.html">Podcast</a></li>
+        <li><a href="contact.html">Our Team</a></li>
+        <li><a href="#activities">Our Impact</a></li>
+        <li><a href="#reports">Reports</a></li>
+        <li><a class="nav-cta" href="donate.html">Support Our Work</a></li>
+      </ul>
+    </nav>
 
   </div>
+</header>
 
-</div>
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+
+      <span class="eyebrow">Education · Innovation · Resilience</span>
+
+      <h1>
+        Building Resilient Communities Through
+        <span>Bitcoin Education.</span>
+      </h1>
+
+      <p>
+        Beyond Adversity Academy is the education and community impact
+        arm of Beyond Adversity BTC Podcast. We empower children and
+        young people with financial literacy, Bitcoin knowledge,
+        digital skills and practical learning opportunities,
+        particularly in underserved rural communities.
+      </p>
+
+      <div class="buttons">
+        <a href="#activities" class="btn btn-primary">Explore Our Impact</a>
+        <a href="donate.html" class="btn btn-outline">Partner With Us</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="impact" aria-label="Our impact at a glance">
+    <div class="container impact-grid">
+
+      <div class="impact-item">
+        <h2>129+</h2>
+        <p>Children introduced to Bitcoin through our kids bootcamps.</p>
+      </div>
+
+      <div class="impact-item">
+        <h2>40+</h2>
+        <p>Young people reached through physical learning cohorts.</p>
+      </div>
+
+      <div class="impact-item">
+        <h2>70+</h2>
+        <p>Children reached through Kids Bootcamp 1.1, included within our wider kids bootcamp programme.</p>
+      </div>
+
+      <div class="impact-item">
+        <h2>57</h2>
+        <p>Participants at Bitcoin Meetup 5.0 in Sori.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROGRAMMES -->
+  <section class="content-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">What We Do</span>
+        <h2>Learning That Goes Beyond the Classroom.</h2>
+        <p>
+          We create accessible learning experiences that help young
+          people understand money, technology, entrepreneurship and
+          the opportunities emerging from an increasingly digital world.
+        </p>
+      </div>
+
+      <div class="programme-grid">
+
+        <article class="programme-card">
+          <div class="programme-icon" aria-hidden="true">₿</div>
+          <h3>Bitcoin Kids Bootcamps</h3>
+          <p>
+            Introducing children to money, value, needs and wants,
+            Bitcoin fundamentals, critical thinking and technology
+            through interactive activities and practical projects.
+          </p>
+        </article>
+
+        <article class="programme-card">
+          <div class="programme-icon" aria-hidden="true">🎓</div>
+          <h3>Youth Bitcoin Academy</h3>
+          <p>
+            Equipping young people with Bitcoin knowledge,
+            financial literacy, self-custody skills, entrepreneurship
+            and the confidence to participate in the digital economy.
+          </p>
+        </article>
+
+        <article class="programme-card">
+          <div class="programme-icon" aria-hidden="true">🌍</div>
+          <h3>Community Bitcoin Education</h3>
+          <p>
+            Organising meetups, educational tours, community
+            conversations and knowledge-sharing activities to
+            strengthen Bitcoin communities around Lake Victoria.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="content-section activities" id="activities">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Our Journey</span>
+        <h2>Activities, Milestones & Community Impact.</h2>
+        <p>
+          Every gathering represents another opportunity to learn,
+          connect and build a more financially informed generation.
+          Here are some of our key activities and milestones.
+        </p>
+      </div>
+
+      <div class="activity-grid">
+
+        <article class="activity">
+          <span class="date">2026 · Youth Education</span>
+          <h3>Physical Bitcoin Learning Cohorts</h3>
+          <p>
+            Through two physical learning cohorts, we reached over
+            40 young people with Bitcoin education, financial
+            literacy and practical digital learning.
+          </p>
+          <span class="tag">40+ Youth</span>
+        </article>
+
+        <article class="activity">
+          <span class="date">2026 · Children's Education</span>
+          <h3>Bitcoin Kids Bootcamps</h3>
+          <p>
+            Across two children's bootcamps, we introduced over
+            120 children to Bitcoin and foundational money concepts,
+            creating opportunities for early financial and
+            technological literacy.
+          </p>
+          <span class="tag">129+ Children</span>
+        </article>
+
+        <article class="activity">
+          <span class="date">2026 · Kids Bootcamp 1.1</span>
+          <h3>Learning Through Play and Technology</h3>
+          <p>
+            Reached 70 children aged 9–14 through interactive
+            sessions introducing Bitcoin, money concepts and
+            technology.
+          </p>
+          <span class="tag">70 Children</span>
+        </article>
+
+        <article class="activity">
+          <span class="date">2026 · Trezor Academy Support</span>
+          <h3>Bitcoin Hub Bootcamp</h3>
+          <p>
+            A practical learning experience for 15 young people,
+            introducing Bitcoin, wallets, self-custody and
+            responsible participation in the Bitcoin ecosystem.
+          </p>
+          <span class="tag">15 Youth</span>
+        </article>
+
+        <article class="activity">
+          <span class="date">26 September 2026 · Muhuru</span>
+          <h3>Bitcoin Community Learning Event</h3>
+          <p>
+            Hosted at Walkerbay Resort, Muhuru, the gathering
+            brought together over 50 young people to explore
+            money, Bitcoin wallets, self-custody and transactions.
+            Approximately five local business owners expressed
+            interest in exploring Bitcoin payments.
+          </p>
+          <span class="tag">50+ Participants</span>
+        </article>
+
+        <article class="activity">
+          <span class="date">31 October 2026 · Sori</span>
+          <h3>Bitcoin Whitepaper Day</h3>
+          <p>
+            Brought together 47 young people and community members
+            to explore the Bitcoin whitepaper, the evolution of
+            money, decentralisation, financial literacy and
+            peer-to-peer transactions.
+          </p>
+          <span class="tag">47 Participants</span>
+        </article>
+
+        <article class="activity">
+          <span class="date">28 November 2026 · Sori</span>
+          <h3>Bitcoin Meetup 5.0</h3>
+          <p>
+            Continued the learning journey following Whitepaper Day,
+            bringing together 57 young people and community members
+            for Bitcoin education, discussions and networking.
+          </p>
+          <span class="tag">57 Participants</span>
+        </article>
+
+        <article class="activity">
+          <span class="date">December 2026 · Muhuru & Sori</span>
+          <h3>Bitcoin Community Tour</h3>
+          <p>
+            The community tour brought the Muhuru and Sori
+            communities together to share lessons from previous
+            meetups, exchange experiences and strengthen connections
+            across the two communities.
+          </p>
+          <span class="tag">Community Exchange</span>
+        </article>
+
+        <article class="activity">
+          <span class="date">November 2026 · Holiday Learning</span>
+          <h3>Holiday Bitcoin Kids Bootcamp</h3>
+          <p>
+            A practical learning programme exploring needs and
+            wants, money and value, Bitcoin's long-term potential,
+            Python games, critical thinking and introductory
+            website development using HTML and JavaScript.
+          </p>
+          <span class="tag">Practical Technology Learning</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTS & PUBLICATIONS -->
+  <section class="content-section reports-section" id="reports">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Transparency · Documentation · Impact</span>
+        <h2>Reports & Publications.</h2>
+        <p>
+          Explore our published reports documenting our grassroots
+          Bitcoin education, youth engagement and community-building
+          journey across Muhuru and Sori, Migori County. Each report
+          opens from Google Drive, so visitors can read it online
+          or download a copy.
+        </p>
+      </div>
+
+      <!-- GENERAL IMPACT REPORT -->
+      <article class="reports-feature">
+
+        <div class="report-art">
+          <div class="brand">
+            BEYOND <span>ADVERSITY</span><br>
+            ACADEMY
+          </div>
+
+          <div class="cover-title">
+            General<br>
+            Impact Report
+          </div>
+
+          <div class="cover-subtitle">
+            SEPTEMBER – DECEMBER 2026
+          </div>
+        </div>
+
+        <div class="feature-copy">
+          <span class="featured-label">Featured publication · 2026</span>
+
+          <h3>Beyond Adversity Academy – General Impact Report</h3>
+
+          <p>
+            A consolidated overview of our community Bitcoin
+            education journey between September and December 2026,
+            including the Muhuru meetup, Whitepaper Day in Sori,
+            Meetup 5.0 and the joint community tour. The report
+            documents key outcomes, lessons, emerging opportunities
+            and priorities for continued learning.
+          </p>
+
+          <div class="report-actions">
+
+            <a class="report-view"
+               href="https://drive.google.com/file/d/1bPNaaRZnDxKybh8ZkpVl4_V3VMb8Z951/view?usp=sharing"
+               target="_blank"
+               rel="noopener noreferrer">
+              View General Report ↗
+            </a>
+
+            <a class="report-download"
+               href="https://drive.google.com/uc?export=download&id=1bPNaaRZnDxKybh8ZkpVl4_V3VMb8Z951"
+               target="_blank"
+               rel="noopener noreferrer">
+              Download PDF ↓
+            </a>
+
+          </div>
+        </div>
+
+      </article>
+
+      <!-- INDIVIDUAL REPORTS -->
+      <div class="report-grid">
+
+        <!-- MUHURU REPORT -->
+        <article class="report-card">
+
+          <div class="report-card-art">
+            <span class="pdf">PDF REPORT</span>
+            <h3>Bitcoin Meetup<br>Muhuru</h3>
+            <small>26 September 2026 · Walkerbay Resort</small>
+          </div>
+
+          <div class="report-info">
+            <span class="report-meta">September 2026 · Muhuru</span>
+
+            <h3>Bitcoin Meetup – Muhuru</h3>
+
+            <p>
+              Over 50 young people gathered to explore Bitcoin,
+              the history of money, financial literacy, digital
+              wallets and practical transactions. The event also
+              generated early interest from local businesses
+              in exploring Bitcoin payments.
+            </p>
+
+            <div class="report-actions">
+
+              <a class="report-view"
+                 href="https://drive.google.com/file/d/1TSVIOEAXGWz9QzHWIiAMzkiKnrYznk2y/view?usp=drive_link"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                View Report ↗
+              </a>
+
+              <a class="report-download"
+                 href="https://drive.google.com/uc?export=download&id=1TSVIOEAXGWz9QzHWIiAMzkiKnrYznk2y"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Download ↓
+              </a>
+
+            </div>
+          </div>
+
+        </article>
+
+        <!-- WHITEPAPER DAY REPORT -->
+        <article class="report-card">
+
+          <div class="report-card-art">
+            <span class="pdf">PDF REPORT</span>
+            <h3>Bitcoin<br>Whitepaper Day</h3>
+            <small>31 October 2026 · Sori</small>
+          </div>
+
+          <div class="report-info">
+            <span class="report-meta">October 2026 · Sori</span>
+
+            <h3>Bitcoin Whitepaper Day – Meetup 4.0</h3>
+
+            <p>
+              47 young people and community members explored
+              Bitcoin's foundations, the evolution of money,
+              decentralisation and peer-to-peer transactions
+              through discussions and knowledge sharing.
+            </p>
+
+            <div class="report-actions">
+
+              <a class="report-view"
+                 href="https://drive.google.com/file/d/1DCHrb2VFjypWF7t-FENM-xhxKb8v6sQc/view?usp=drive_link"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                View Report ↗
+              </a>
+
+              <a class="report-download"
+                 href="https://drive.google.com/uc?export=download&id=1DCHrb2VFjypWF7t-FENM-xhxKb8v6sQc"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Download ↓
+              </a>
+
+            </div>
+          </div>
+
+        </article>
+
+        <!-- MEETUP 5 REPORT -->
+        <article class="report-card">
+
+          <div class="report-card-art">
+            <span class="pdf">PDF REPORT</span>
+            <h3>Bitcoin<br>Meetup 5.0</h3>
+            <small>28 November 2026 · Sori</small>
+          </div>
+
+          <div class="report-info">
+            <span class="report-meta">November 2026 · Sori</span>
+
+            <h3>Bitcoin Meetup 5.0 – Sori</h3>
+
+            <p>
+              57 young people and community members continued
+              the learning journey after Whitepaper Day through
+              Bitcoin education, discussions and networking.
+            </p>
+
+            <div class="report-actions">
+
+              <a class="report-view"
+                 href="https://drive.google.com/file/d/1dgUu_UtCvKG4BGE1TK4jMnG_zX3uox_i/view?usp=drive_link"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                View Report ↗
+              </a>
+
+              <a class="report-download"
+                 href="https://drive.google.com/uc?export=download&id=1dgUu_UtCvKG4BGE1TK4jMnG_zX3uox_i"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Download ↓
+              </a>
+
+            </div>
+          </div>
+
+        </article>
+
+      </div>
+
+      <p class="reports-note">
+        Attendance figures are event-level counts and should not
+        be interpreted as unique individuals across all activities.
+        The December tour's confirmed attendance total was not
+        available when the report was prepared.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- LEARNING AREAS -->
+  <section class="content-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Our Learning Approach</span>
+
+        <h2>Skills, Knowledge & Practical Empowerment.</h2>
+
+        <p>
+          We believe education should translate into practical
+          knowledge, confidence and opportunities.
+        </p>
+      </div>
+
+      <div class="learning-grid">
+
+        <div class="learning-item"><span>₿</span> Bitcoin Fundamentals</div>
+        <div class="learning-item"><span>₿</span> Bitcoin Wallets & Self-Custody</div>
+        <div class="learning-item"><span>01</span> Financial Literacy</div>
+        <div class="learning-item"><span>02</span> Entrepreneurship</div>
+        <div class="learning-item"><span>03</span> Python Programming</div>
+        <div class="learning-item"><span>04</span> HTML, CSS & JavaScript</div>
+        <div class="learning-item"><span>05</span> Digital Skills</div>
+        <div class="learning-item"><span>06</span> Critical Thinking</div>
+        <div class="learning-item"><span>07</span> Technology & Innovation</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="content-section">
+    <div class="container">
+
+      <div class="mission-box">
+
+        <span class="eyebrow">Our Purpose</span>
+
+        <h2>Nurturing Resilient Bitcoin Communities.</h2>
+
+        <p>
+          Our mission is to make Bitcoin education, financial
+          literacy and digital opportunities accessible to
+          underserved communities, empowering the next generation
+          to think critically, innovate and build resilient futures.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PARTNERS AND SUPPORTERS -->
+  <section class="content-section partners" id="partners">
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="eyebrow">Our Ecosystem</span>
+
+        <h2>Growing Through Collaboration.</h2>
+
+        <p>
+          We appreciate the organisations, educators and supporters
+          contributing to our journey of making Bitcoin education
+          accessible to communities. Their support helps strengthen
+          Bitcoin education and community learning.
+        </p>
+
+      </div>
+
+      <div class="partner-grid">
+
+        <!-- TREZOR ACADEMY -->
+        <a class="partner"
+           href="https://trezor.visualbook.pro/trezor-academy"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit Trezor Academy">
+
+          <div class="partner-logo">
+            <img
+              src="https://trezor.visualbook.pro/media/pages/trezor-academy/logos/main-logo/a58b15f578-1786016190/ta_logo_color_vert.svg?dl=1"
+              alt="Official Trezor Academy logo"
+              loading="lazy">
+          </div>
+
+          <h3>Trezor Academy</h3>
+
+          <span class="partner-link">VISIT WEBSITE ↗</span>
+
+        </a>
+
+        <!-- NEOWEALTH -->
+        <a class="partner"
+           href="https://www.neowealth.xyz/en"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit NeoWealth">
+
+          <div class="partner-logo">
+            <img
+              src="https://www.google.com/s2/favicons?domain=neowealth.xyz&sz=128"
+              alt="NeoWealth website icon"
+              loading="lazy">
+          </div>
+
+          <h3>NeoWealth</h3>
+
+          <span class="partner-link">VISIT WEBSITE ↗</span>
+
+        </a>
+
+        <!-- MY FIRST BITCOIN -->
+        <a class="partner"
+           href="https://myfirstbitcoin.org/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit My First Bitcoin">
+
+          <div class="partner-logo">
+            <img
+              src="https://www.google.com/s2/favicons?domain=myfirstbitcoin.org&sz=128"
+              alt="My First Bitcoin website icon"
+              loading="lazy">
+          </div>
+
+          <h3>My First Bitcoin</h3>
+
+          <span class="partner-link">VISIT WEBSITE ↗</span>
+
+        </a>
+
+        <!-- AFRIBIT KIBERA -->
+        <a class="partner"
+           href="https://www.afribit.africa/community"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit Afribit Kibera Community">
+
+          <div class="partner-logo">
+
+            <img
+              src="./assets/images/partners/afribit-logo.svg"
+              alt="Afribit Kibera official logo"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
+
+            <span class="logo-fallback">AFRIBIT</span>
+
+          </div>
+
+          <h3>Afribit Kibera</h3>
+
+          <span class="partner-link">VISIT COMMUNITY ↗</span>
+
+        </a>
+
+      </div>
+
+      <p class="partner-note">
+        We are grateful to these organisations and supporters
+        for their contributions to the wider Bitcoin education ecosystem.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="cta">
+    <div class="container">
+
+      <span class="eyebrow">Be Part of the Journey</span>
+
+      <h2>Help Us Take Bitcoin Education Further.</h2>
+
+      <p>
+        Whether you are an educator, organisation, Bitcoin enthusiast
+        or community member, there is a place for you in building
+        financially informed and resilient communities.
+      </p>
+
+      <div class="buttons" style="justify-content:center">
+
+        <a href="contact.html" class="btn btn-primary">
+          Connect With Us
+        </a>
+
+        <a href="donate.html" class="btn btn-outline">
+          Support Our Work
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-content">
+
+    <p>
+      © <span id="currentYear">2026</span>
+      Beyond Adversity Academy. All rights reserved.
+    </p>
+
+    <div class="footer-links">
+
+      <a href="index.html">Home</a>
+
+      <a href="podcast.html">Podcast</a>
+
+      <a href="#reports">Reports</a>
+
+      <a href="https://x.com/b_adversity"
+         target="_blank"
+         rel="noopener noreferrer">
+        X / Twitter
+      </a>
+
+      <a href="https://beyondadversitybtc.com/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Website
+      </a>
+
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // MOBILE NAVIGATION
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navigation = document.getElementById('navigation');
+
+  menuToggle.addEventListener('click', () => {
+
+    const isOpen = navigation.classList.toggle('active');
+
+    menuToggle.setAttribute('aria-expanded', isOpen);
+
+    menuToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation' : 'Open navigation'
+    );
+
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+
+    document.body.classList.toggle('menu-open', isOpen);
+
+  });
+
+  // CLOSE MOBILE MENU WHEN A LINK IS CLICKED
+
+  navigation.querySelectorAll('a').forEach(link => {
+
+    link.addEventListener('click', () => {
+
+      navigation.classList.remove('active');
+
+      menuToggle.setAttribute('aria-expanded', 'false');
+
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+
+      menuToggle.textContent = '☰';
+
+      document.body.classList.remove('menu-open');
+
+    });
+
+  });
+
+  // AUTOMATIC FOOTER YEAR
+
+  document.getElementById('currentYear').textContent =
+    new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
